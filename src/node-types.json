@@ -75,7 +75,35 @@
       "required": true,
       "types": [
         {
+          "type": "add",
+          "named": true
+        },
+        {
           "type": "binary_operation",
+          "named": true
+        },
+        {
+          "type": "bit_and",
+          "named": true
+        },
+        {
+          "type": "bit_or",
+          "named": true
+        },
+        {
+          "type": "bit_xor",
+          "named": true
+        },
+        {
+          "type": "concat",
+          "named": true
+        },
+        {
+          "type": "div",
+          "named": true
+        },
+        {
+          "type": "eq",
           "named": true
         },
         {
@@ -95,7 +123,47 @@
           "named": true
         },
         {
+          "type": "geq",
+          "named": true
+        },
+        {
+          "type": "gt",
+          "named": true
+        },
+        {
           "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "int_div",
+          "named": true
+        },
+        {
+          "type": "leq",
+          "named": true
+        },
+        {
+          "type": "lo_and",
+          "named": true
+        },
+        {
+          "type": "lo_or",
+          "named": true
+        },
+        {
+          "type": "lt",
+          "named": true
+        },
+        {
+          "type": "mod",
+          "named": true
+        },
+        {
+          "type": "mul",
+          "named": true
+        },
+        {
+          "type": "neq",
           "named": true
         },
         {
@@ -107,11 +175,27 @@
           "named": true
         },
         {
+          "type": "pow",
+          "named": true
+        },
+        {
+          "type": "shift_left",
+          "named": true
+        },
+        {
+          "type": "shift_right",
+          "named": true
+        },
+        {
           "type": "spread",
           "named": true
         },
         {
           "type": "string",
+          "named": true
+        },
+        {
+          "type": "sub",
           "named": true
         },
         {
@@ -132,6 +216,16 @@
         }
       ]
     }
+  },
+  {
+    "type": "bit_not",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "bit_xor",
+    "named": true,
+    "fields": {}
   },
   {
     "type": "condition_expression",
@@ -1522,6 +1616,11 @@
     }
   },
   {
+    "type": "negative",
+    "named": true,
+    "fields": {}
+  },
+  {
     "type": "parameters",
     "named": true,
     "fields": {},
@@ -1762,6 +1861,11 @@
     }
   },
   {
+    "type": "sub",
+    "named": true,
+    "fields": {}
+  },
+  {
     "type": "table",
     "named": true,
     "fields": {},
@@ -1848,11 +1952,15 @@
     "named": true,
     "fields": {},
     "children": {
-      "multiple": false,
+      "multiple": true,
       "required": true,
       "types": [
         {
           "type": "binary_operation",
+          "named": true
+        },
+        {
+          "type": "bit_not",
           "named": true
         },
         {
@@ -1873,6 +1981,18 @@
         },
         {
           "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "length",
+          "named": true
+        },
+        {
+          "type": "lo_not",
+          "named": true
+        },
+        {
+          "type": "negative",
           "named": true
         },
         {
@@ -2084,31 +2204,11 @@
     }
   },
   {
-    "type": "#",
-    "named": false
-  },
-  {
-    "type": "%",
-    "named": false
-  },
-  {
-    "type": "&",
-    "named": false
-  },
-  {
     "type": "(",
     "named": false
   },
   {
     "type": ")",
-    "named": false
-  },
-  {
-    "type": "*",
-    "named": false
-  },
-  {
-    "type": "+",
     "named": false
   },
   {
@@ -2124,18 +2224,6 @@
     "named": false
   },
   {
-    "type": "..",
-    "named": false
-  },
-  {
-    "type": "/",
-    "named": false
-  },
-  {
-    "type": "//",
-    "named": false
-  },
-  {
     "type": ":",
     "named": false
   },
@@ -2148,35 +2236,7 @@
     "named": false
   },
   {
-    "type": "<",
-    "named": false
-  },
-  {
-    "type": "<<",
-    "named": false
-  },
-  {
-    "type": "<=",
-    "named": false
-  },
-  {
     "type": "=",
-    "named": false
-  },
-  {
-    "type": "==",
-    "named": false
-  },
-  {
-    "type": ">",
-    "named": false
-  },
-  {
-    "type": ">=",
-    "named": false
-  },
-  {
-    "type": ">>",
     "named": false
   },
   {
@@ -2188,15 +2248,27 @@
     "named": false
   },
   {
-    "type": "^",
-    "named": false
+    "type": "add",
+    "named": true
   },
   {
-    "type": "and",
-    "named": false
+    "type": "bit_and",
+    "named": true
+  },
+  {
+    "type": "bit_or",
+    "named": true
   },
   {
     "type": "break_statement",
+    "named": true
+  },
+  {
+    "type": "concat",
+    "named": true
+  },
+  {
+    "type": "div",
     "named": true
   },
   {
@@ -2216,6 +2288,10 @@
     "named": false
   },
   {
+    "type": "eq",
+    "named": true
+  },
+  {
     "type": "false",
     "named": true
   },
@@ -2228,8 +2304,16 @@
     "named": false
   },
   {
+    "type": "geq",
+    "named": true
+  },
+  {
     "type": "goto",
     "named": false
+  },
+  {
+    "type": "gt",
+    "named": true
   },
   {
     "type": "identifier",
@@ -2244,11 +2328,51 @@
     "named": false
   },
   {
+    "type": "int_div",
+    "named": true
+  },
+  {
+    "type": "length",
+    "named": true
+  },
+  {
+    "type": "leq",
+    "named": true
+  },
+  {
+    "type": "lo_and",
+    "named": true
+  },
+  {
+    "type": "lo_not",
+    "named": true
+  },
+  {
+    "type": "lo_or",
+    "named": true
+  },
+  {
     "type": "local",
     "named": false
   },
   {
+    "type": "lt",
+    "named": true
+  },
+  {
     "type": "method",
+    "named": true
+  },
+  {
+    "type": "mod",
+    "named": true
+  },
+  {
+    "type": "mul",
+    "named": true
+  },
+  {
+    "type": "neq",
     "named": true
   },
   {
@@ -2256,16 +2380,12 @@
     "named": true
   },
   {
-    "type": "not",
-    "named": false
-  },
-  {
     "type": "number",
     "named": true
   },
   {
-    "type": "or",
-    "named": false
+    "type": "pow",
+    "named": true
   },
   {
     "type": "property_identifier",
@@ -2278,6 +2398,14 @@
   {
     "type": "return",
     "named": false
+  },
+  {
+    "type": "shift_left",
+    "named": true
+  },
+  {
+    "type": "shift_right",
+    "named": true
   },
   {
     "type": "spread",
@@ -2308,19 +2436,11 @@
     "named": false
   },
   {
-    "type": "|",
-    "named": false
-  },
-  {
     "type": "}",
     "named": false
   },
   {
     "type": "~",
-    "named": false
-  },
-  {
-    "type": "~=",
     "named": false
   }
 ]

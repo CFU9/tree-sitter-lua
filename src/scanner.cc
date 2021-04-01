@@ -6,7 +6,7 @@ namespace {
   using std::iswspace;
 
   enum TokenType {
-    COMMENT,
+    _COMMENT,
     STRING
   };
 
@@ -91,7 +91,7 @@ namespace {
     }
 
     bool scan(TSLexer *lexer, const bool *valid_symbols) {
-      if (valid_symbols[COMMENT] || valid_symbols[STRING]) {
+      if (valid_symbols[_COMMENT] || valid_symbols[STRING]) {
         while (iswspace(lexer->lookahead)) {
           skip(lexer);
         }
@@ -176,7 +176,7 @@ namespace {
             advance(lexer);
           }
 
-          lexer->result_symbol = COMMENT;
+          lexer->result_symbol = _COMMENT;
 
           if (!scan_multiline_content(lexer)) {
             while (lexer->lookahead != '\n' && lexer->lookahead != 0) {

@@ -1444,6 +1444,90 @@
         }
       ]
     },
+    "lo_or": {
+      "type": "STRING",
+      "value": "or"
+    },
+    "lo_and": {
+      "type": "STRING",
+      "value": "and"
+    },
+    "lt": {
+      "type": "STRING",
+      "value": "<"
+    },
+    "leq": {
+      "type": "STRING",
+      "value": "<="
+    },
+    "eq": {
+      "type": "STRING",
+      "value": "=="
+    },
+    "neq": {
+      "type": "STRING",
+      "value": "~="
+    },
+    "geq": {
+      "type": "STRING",
+      "value": ">="
+    },
+    "gt": {
+      "type": "STRING",
+      "value": ">"
+    },
+    "bit_or": {
+      "type": "STRING",
+      "value": "|"
+    },
+    "bit_xor": {
+      "type": "STRING",
+      "value": "~"
+    },
+    "bit_and": {
+      "type": "STRING",
+      "value": "&"
+    },
+    "shift_left": {
+      "type": "STRING",
+      "value": "<<"
+    },
+    "shift_right": {
+      "type": "STRING",
+      "value": ">>"
+    },
+    "add": {
+      "type": "STRING",
+      "value": "+"
+    },
+    "sub": {
+      "type": "STRING",
+      "value": "-"
+    },
+    "mul": {
+      "type": "STRING",
+      "value": "*"
+    },
+    "div": {
+      "type": "STRING",
+      "value": "/"
+    },
+    "int_div": {
+      "type": "STRING",
+      "value": "//"
+    },
+    "mod": {
+      "type": "STRING",
+      "value": "%"
+    },
+    "concat": {
+      "type": "STRING",
+      "value": ".."
+    },
+    "pow": {
+      "type": "STRING",
+      "value": "^"
+    },
     "binary_operation": {
       "type": "CHOICE",
       "members": [
@@ -1458,8 +1542,8 @@
                 "name": "_expression"
               },
               {
-                "type": "STRING",
-                "value": "or"
+                "type": "SYMBOL",
+                "name": "lo_or"
               },
               {
                 "type": "SYMBOL",
@@ -1479,8 +1563,8 @@
                 "name": "_expression"
               },
               {
-                "type": "STRING",
-                "value": "and"
+                "type": "SYMBOL",
+                "name": "lo_and"
               },
               {
                 "type": "SYMBOL",
@@ -1500,8 +1584,8 @@
                 "name": "_expression"
               },
               {
-                "type": "STRING",
-                "value": "<"
+                "type": "SYMBOL",
+                "name": "lt"
               },
               {
                 "type": "SYMBOL",
@@ -1521,8 +1605,8 @@
                 "name": "_expression"
               },
               {
-                "type": "STRING",
-                "value": "<="
+                "type": "SYMBOL",
+                "name": "leq"
               },
               {
                 "type": "SYMBOL",
@@ -1542,8 +1626,8 @@
                 "name": "_expression"
               },
               {
-                "type": "STRING",
-                "value": "=="
+                "type": "SYMBOL",
+                "name": "eq"
               },
               {
                 "type": "SYMBOL",
@@ -1563,8 +1647,8 @@
                 "name": "_expression"
               },
               {
-                "type": "STRING",
-                "value": "~="
+                "type": "SYMBOL",
+                "name": "neq"
               },
               {
                 "type": "SYMBOL",
@@ -1584,8 +1668,8 @@
                 "name": "_expression"
               },
               {
-                "type": "STRING",
-                "value": ">="
+                "type": "SYMBOL",
+                "name": "geq"
               },
               {
                 "type": "SYMBOL",
@@ -1605,8 +1689,8 @@
                 "name": "_expression"
               },
               {
-                "type": "STRING",
-                "value": ">"
+                "type": "SYMBOL",
+                "name": "gt"
               },
               {
                 "type": "SYMBOL",
@@ -1626,8 +1710,8 @@
                 "name": "_expression"
               },
               {
-                "type": "STRING",
-                "value": "|"
+                "type": "SYMBOL",
+                "name": "bit_or"
               },
               {
                 "type": "SYMBOL",
@@ -1647,8 +1731,8 @@
                 "name": "_expression"
               },
               {
-                "type": "STRING",
-                "value": "~"
+                "type": "SYMBOL",
+                "name": "bit_xor"
               },
               {
                 "type": "SYMBOL",
@@ -1668,8 +1752,8 @@
                 "name": "_expression"
               },
               {
-                "type": "STRING",
-                "value": "&"
+                "type": "SYMBOL",
+                "name": "bit_and"
               },
               {
                 "type": "SYMBOL",
@@ -1689,8 +1773,8 @@
                 "name": "_expression"
               },
               {
-                "type": "STRING",
-                "value": "<<"
+                "type": "SYMBOL",
+                "name": "shift_left"
               },
               {
                 "type": "SYMBOL",
@@ -1710,8 +1794,8 @@
                 "name": "_expression"
               },
               {
-                "type": "STRING",
-                "value": ">>"
+                "type": "SYMBOL",
+                "name": "shift_right"
               },
               {
                 "type": "SYMBOL",
@@ -1731,8 +1815,8 @@
                 "name": "_expression"
               },
               {
-                "type": "STRING",
-                "value": "+"
+                "type": "SYMBOL",
+                "name": "add"
               },
               {
                 "type": "SYMBOL",
@@ -1752,8 +1836,8 @@
                 "name": "_expression"
               },
               {
-                "type": "STRING",
-                "value": "-"
+                "type": "SYMBOL",
+                "name": "sub"
               },
               {
                 "type": "SYMBOL",
@@ -1773,8 +1857,8 @@
                 "name": "_expression"
               },
               {
-                "type": "STRING",
-                "value": "*"
+                "type": "SYMBOL",
+                "name": "mul"
               },
               {
                 "type": "SYMBOL",
@@ -1794,8 +1878,8 @@
                 "name": "_expression"
               },
               {
-                "type": "STRING",
-                "value": "/"
+                "type": "SYMBOL",
+                "name": "div"
               },
               {
                 "type": "SYMBOL",
@@ -1815,8 +1899,8 @@
                 "name": "_expression"
               },
               {
-                "type": "STRING",
-                "value": "//"
+                "type": "SYMBOL",
+                "name": "int_div"
               },
               {
                 "type": "SYMBOL",
@@ -1836,8 +1920,8 @@
                 "name": "_expression"
               },
               {
-                "type": "STRING",
-                "value": "%"
+                "type": "SYMBOL",
+                "name": "mod"
               },
               {
                 "type": "SYMBOL",
@@ -1857,8 +1941,8 @@
                 "name": "_expression"
               },
               {
-                "type": "STRING",
-                "value": ".."
+                "type": "SYMBOL",
+                "name": "concat"
               },
               {
                 "type": "SYMBOL",
@@ -1878,8 +1962,8 @@
                 "name": "_expression"
               },
               {
-                "type": "STRING",
-                "value": "^"
+                "type": "SYMBOL",
+                "name": "pow"
               },
               {
                 "type": "SYMBOL",
@@ -1889,6 +1973,22 @@
           }
         }
       ]
+    },
+    "lo_not": {
+      "type": "STRING",
+      "value": "not"
+    },
+    "length": {
+      "type": "STRING",
+      "value": "#"
+    },
+    "negative": {
+      "type": "STRING",
+      "value": "-"
+    },
+    "bit_not": {
+      "type": "STRING",
+      "value": "~"
     },
     "unary_operation": {
       "type": "PREC_LEFT",
@@ -1900,20 +2000,20 @@
             "type": "CHOICE",
             "members": [
               {
-                "type": "STRING",
-                "value": "not"
+                "type": "SYMBOL",
+                "name": "lo_not"
               },
               {
-                "type": "STRING",
-                "value": "#"
+                "type": "SYMBOL",
+                "name": "length"
               },
               {
-                "type": "STRING",
-                "value": "-"
+                "type": "SYMBOL",
+                "name": "negative"
               },
               {
-                "type": "STRING",
-                "value": "~"
+                "type": "SYMBOL",
+                "name": "bit_not"
               }
             ]
           },
