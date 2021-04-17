@@ -25,7 +25,7 @@ local games = {
           (field (string) (true))
           (field (identifier) (false))))))
 
-  (local_variable_declaration (variable_declarator (identifier))
+  (local_variable_declaration (local_variable_declarator (identifier))
     (table
       (field (identifier)
         (table
@@ -51,18 +51,20 @@ c = i * 2 ^ j
 (program
   (variable_declaration (variable_declarator (identifier))
     (binary_operation
-      (binary_operation (identifier)
-        (binary_operation (identifier) (number)))
-      (binary_operation (identifier) (number))))
+      (binary_operation (identifier) 
+      	(add)
+        (binary_operation (identifier) (mul) (number)))
+        (sub)
+      (binary_operation (identifier) (mod) (number))))
 
   (variable_declaration (variable_declarator (identifier))
-    (binary_operation (identifier)
-      (binary_operation (identifier)
-        (binary_operation (number) (number)))))
+    (binary_operation (identifier) (add)
+      (binary_operation (identifier) (mod)
+        (binary_operation (number) (pow) (number)))))
 
   (variable_declaration (variable_declarator (identifier))
-    (binary_operation (identifier)
-      (binary_operation (number) (identifier)))))
+    (binary_operation (identifier) (mul)
+      (binary_operation (number) (pow) (identifier)))))
 
 ============================================
 Unary operations
@@ -78,13 +80,13 @@ tern_bool = not condition and true or false
 
 (program
   (variable_declaration (variable_declarator (identifier))
-    (unary_operation (identifier)))
+    (unary_operation (length) (identifier)))
 
   (variable_declaration (variable_declarator (identifier))
-    (unary_operation (identifier)))
+    (unary_operation (negative) (identifier)))
 
   (variable_declaration (variable_declarator (identifier))
     (binary_operation
       (binary_operation
-        (unary_operation (identifier)) (true))
+        (unary_operation (lo_not) (identifier)) (lo_and) (true)) (lo_or)
       (false))))

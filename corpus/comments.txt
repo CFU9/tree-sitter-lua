@@ -23,14 +23,4 @@ a level 2 multi-line comment
 
 ---
 
-(program
-  (comment)
-  (comment)
-
-  (comment)
-
-  (comment)
-
-  (comment)
-
-  (comment))
+(program)
