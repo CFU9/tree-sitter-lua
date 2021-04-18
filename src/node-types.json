@@ -1621,6 +1621,11 @@
     "fields": {}
   },
   {
+    "type": "number",
+    "named": true,
+    "fields": {}
+  },
+  {
     "type": "parameters",
     "named": true,
     "fields": {},
@@ -2377,10 +2382,6 @@
   },
   {
     "type": "nil",
-    "named": true
-  },
-  {
-    "type": "number",
     "named": true
   },
   {

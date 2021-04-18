@@ -14,25 +14,25 @@ print(x1, x2)
 
 (program
   (do_statement
-    (local_variable_declaration (variable_declarator (identifier))
-      (binary_operation (number) (identifier)))
-    (local_variable_declaration (variable_declarator (identifier))
+    (local_variable_declaration (local_variable_declarator (identifier))
+      (binary_operation (number) (mul) (identifier)))
+    (local_variable_declaration (local_variable_declarator (identifier))
       (function_call (identifier)
         (arguments
           (binary_operation
-            (binary_operation (identifier) (number))
-            (binary_operation
-              (binary_operation (number) (identifier))
-              (identifier))))))
+            (binary_operation (identifier) (pow) (number)) (sub)
+            (binary_operation 
+              (binary_operation (number) (mul) (identifier))
+              (mul) (identifier))))))
     (variable_declaration (variable_declarator (identifier))
-      (binary_operation
-        (binary_operation (unary_operation (identifier))
-        (identifier))
+      (binary_operation 
+        (binary_operation (unary_operation (negative) (identifier)) (add)
+        (identifier)) (div)
       (identifier)))
     (variable_declaration (variable_declarator (identifier))
       (binary_operation
-        (binary_operation (unary_operation (identifier))
-        (identifier))
+        (binary_operation (unary_operation (negative) (identifier)) (sub)
+        (identifier)) (div)
       (identifier))))
   (function_call (identifier)
     (arguments (identifier) (identifier))))
@@ -57,21 +57,21 @@ end
 
 (program
   (if_statement
-    (condition_expression (binary_operation (identifier) (number)))
+    (condition_expression (binary_operation (identifier) (gt) (number)))
       (function_call (identifier)
         (arguments (string)))
-    (elseif (condition_expression (binary_operation (identifier) (string)))
+    (elseif (condition_expression (binary_operation (identifier) (neq) (string)))
       (function_call (field_expression (identifier) (property_identifier))
         (arguments (string))))
     (else
       (variable_declaration (variable_declarator (identifier)) (number))
 
-      (local_variable_declaration (variable_declarator (identifier))
+      (local_variable_declaration (local_variable_declarator (identifier))
         (function_call (field_expression (identifier) (property_identifier))
           (arguments)))
 
       (function_call (identifier)
-        (arguments (binary_operation (string) (identifier)))))))
+        (arguments (binary_operation (string) (concat) (identifier)))))))
 
 ============================================
 While statements
@@ -86,9 +86,9 @@ end
 (program
   (while_statement
     (condition_expression
-      (binary_operation (identifier) (number)))
+      (binary_operation (identifier) (lt) (number)))
         (variable_declaration (variable_declarator (identifier))
-          (binary_operation (identifier) (number)))))
+          (binary_operation (identifier) (add) (number)))))
 
 ============================================
 Repeat statements
@@ -105,8 +105,8 @@ until num == 0
   (repeat_statement
     (function_call (identifier) (arguments (string)))
     (variable_declaration (variable_declarator (identifier))
-      (binary_operation (identifier) (number)))
-  (condition_expression (binary_operation (identifier) (number)))))
+      (binary_operation (identifier) (sub) (number)))
+  (condition_expression (binary_operation (identifier) (eq) (number)))))
 
 ============================================
 For statement
@@ -133,17 +133,17 @@ end
   (variable_declaration (variable_declarator (identifier)) (number))
   (for_statement (loop_expression (identifier) (number) (number))
     (variable_declaration (variable_declarator (identifier))
-      (binary_operation (identifier) (identifier))))
+      (binary_operation (identifier) (add) (identifier))))
 
   (variable_declaration (variable_declarator (identifier)) (number))
-  (for_statement (loop_expression (identifier) (number) (number) (unary_operation (number)))
+  (for_statement (loop_expression (identifier) (number) (number) (number))
     (variable_declaration (variable_declarator (identifier))
-      (binary_operation (identifier) (identifier))))
+      (binary_operation (identifier) (add) (identifier))))
 
   (variable_declaration (variable_declarator (identifier))
     (table (field (string)) (field (string)) (field (number)) (field (string))))
-  (for_statement (loop_expression (identifier) (number) (unary_operation (identifier)))
-    (function_call (identifier) (arguments (identifier) (identifier)))))
+  (for_statement (loop_expression (identifier) (number) (unary_operation (length) (identifier)))
+    (function_call (identifier) (arguments (table_index (identifier) (identifier))))))
 
 ============================================
 For in statements
@@ -164,13 +164,13 @@ end
 ---
 
 (program
-  (for_in_statement (loop_expression (identifier) (identifier) (function_call (identifier) (arguments (identifier))))
+  (for_in_statement (loop_expression (loop_variables (identifier) (identifier)) (iterator_expressions (function_call (identifier) (arguments (identifier)))))
     (function_call (identifier) (arguments (identifier) (identifier))))
     
-  (for_in_statement (loop_expression (identifier) (identifier) (function_call (identifier) (arguments (identifier))))
+  (for_in_statement (loop_expression (loop_variables (identifier) (identifier)) (iterator_expressions (function_call (identifier) (arguments (identifier)))))
     (function_call (identifier) (arguments (identifier) (identifier))))
   
-  (for_in_statement (loop_expression (identifier) (identifier) (next) (identifier))
+  (for_in_statement (loop_expression (loop_variables (identifier) (identifier)) (iterator_expressions (identifier) (identifier)))
     (function_call (identifier) (arguments (identifier) (identifier)))))
 
 ============================================
@@ -201,7 +201,7 @@ end
     (loop_expression (identifier) (number) (number))
       (if_statement
         (condition_expression
-          (binary_operation (identifier) (number)))
+          (binary_operation (identifier) (eq) (number)))
             (break_statement))))
 
 ============================================

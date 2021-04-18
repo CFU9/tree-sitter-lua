@@ -388,7 +388,7 @@ module.exports = grammar({
     )),
 
     // Expressions: Primitives
-    number: $ => {
+    _unsigned_number: $ => {
       const decimal_digits = /[0-9]+/
       const signed_integer = seq(optional(choice('-', '+')), decimal_digits)
       const decimal_exponent_part = seq(choice('e', 'E'), signed_integer)
@@ -407,18 +407,18 @@ module.exports = grammar({
         seq(decimal_integer_literal, optional(decimal_exponent_part))
       )*/
 		
-	  const decimal_literal = seq(optional('-'), choice(
+	  const decimal_literal = choice(
         seq(decimal_digits, '.', optional(decimal_digits), optional(decimal_exponent_part)),
         seq('.', decimal_digits, optional(decimal_exponent_part)),
         seq(decimal_digits, optional(decimal_exponent_part))
-      ))
+      )
       /*const hex_literal = seq(
         choice('0x', '0X'),
         hex_digits,
         optional(seq('.', hex_digits)),
         optional(hex_exponent_part)
       )*/
-      const hex_literal = seq(optional('-'),choice('0x', '0X'), choice(
+      const hex_literal = seq(choice('0x', '0X'), choice(
         seq(hex_digits, '.', optional(hex_digits), optional(hex_exponent_part)),
         seq('.', hex_digits, optional(hex_exponent_part)),
         seq(hex_digits, optional(hex_exponent_part))
@@ -429,6 +429,7 @@ module.exports = grammar({
         hex_literal
       ))
     },
+    number: $ => prec(PREC.UNARY,choice($._unsigned_number,seq('-',$._unsigned_number))),
 
     nil: $ => 'nil',
     true: $ => 'true',
