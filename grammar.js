@@ -436,10 +436,12 @@ module.exports = grammar({
     false: $ => 'false',
 
     // Identifier
-    identifier: $ => /[a-zA-Z_][a-zA-Z0-9_]*/
+    identifier: $ => /[a-zA-Z_][a-zA-Z0-9_]*/,
+    MISSING: $ => /_________________________________/
   }
 })
 
 function commaSeq(rule) {
   return seq(rule, repeat(seq(',', rule)))
 }
+

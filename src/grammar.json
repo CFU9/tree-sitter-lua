@@ -2531,6 +2531,10 @@
     "identifier": {
       "type": "PATTERN",
       "value": "[a-zA-Z_][a-zA-Z0-9_]*"
+    },
+    "MISSING": {
+      "type": "PATTERN",
+      "value": "_________________________________"
     }
   },
   "extras": [
